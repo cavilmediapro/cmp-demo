@@ -127,6 +127,25 @@ img{max-width:100%}
 .dots button i{width:8px;height:8px;border-radius:50%;background:rgba(18,23,13,.22);transition:transform .3s,background .3s}
 .dots button[aria-pressed="true"] i{background:var(--shade);transform:scale(1.3)}
 
+/* ---------- proof: first-impression stats ---------- */
+.proof{padding-bottom:clamp(40px,5vw,72px)}
+.proof .wh{font-size:clamp(44px,6.6vw,108px);font-weight:700;letter-spacing:-.055em;line-height:.92;max-width:14ch;text-wrap:balance;font-variation-settings:"opsz" 96}
+.proof .wh em{font-style:normal;color:var(--shade)}
+.proof .lede{margin-top:clamp(20px,2.4vw,32px);font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:44ch;text-wrap:pretty}
+.stats{list-style:none;margin:clamp(48px,6vw,88px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(24px,3vw,48px)}
+.stats li{border-top:1px solid var(--ink);padding-top:clamp(18px,2vw,26px);min-width:0}
+.stats .n{display:block;font-size:clamp(64px,7.4vw,120px);font-weight:700;letter-spacing:-.06em;line-height:.9;color:var(--shade);font-variation-settings:"opsz" 96;margin-bottom:16px}
+.stats p{font-size:17px;line-height:1.45;color:var(--ink2);max-width:30ch;text-wrap:pretty}
+.stats p b{font-weight:700;color:var(--ink)}
+.stats cite{display:block;margin-top:14px;font-style:normal;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.stats li:nth-child(2){transition-delay:.08s}.stats li:nth-child(3){transition-delay:.16s}.stats li:nth-child(4){transition-delay:.24s}
+.proof .close{margin-top:clamp(56px,7vw,104px);font-size:clamp(26px,2.8vw,40px);font-weight:550;letter-spacing:-.03em;line-height:1.15;max-width:26ch;text-wrap:balance}
+.proof .srcs{margin-top:clamp(28px,3vw,40px);font-size:13px;line-height:1.5;color:var(--mute);max-width:90ch}
+.proof .srcs a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.proof+.s{padding-top:clamp(56px,7vw,112px)}
+@media (max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.stats{grid-template-columns:1fr}.stats p{max-width:none}}
+
 /* ---------- sections ---------- */
 section.s{padding-block:clamp(96px,12vw,168px)}
 .head{display:grid;gap:clamp(18px,2.4vw,32px);margin-bottom:clamp(48px,6vw,88px)}
@@ -372,8 +391,8 @@ footer nav a:hover{text-decoration:underline}
     <div class="hs-stick">
       <div class="wrap hcopy" id="hcopy">
         <div class="top" id="heroTop">
-          <h1 id="hero-h" class="big"><span class="line"><span>Your local</span></span><span class="line"><span><span class="ml">business</span> <span class="ml">deserves</span></span></span><span class="line"><span><span class="ml">a <em>quality</em></span> <em class="ml">website.</em></span></span></h1>
-          <div class="hsub fade"><p>Based in Wilson, NC. Web design for local businesses anywhere in the U.S.</p><a class="btn" href="#request">Request your website <i aria-hidden="true">↗</i></a></div>
+          <h1 id="hero-h" class="big"><span class="line"><span><span class="ml">We make</span> <span class="ml">websites for</span></span></span><span class="line"><span><span class="ml">businesses</span> <span class="ml">that care</span></span></span><span class="line"><span><span class="ml">about <em>first</em></span> <em class="ml">impressions.</em></span></span></h1>
+          <div class="hsub fade"><p>Custom websites by a two-person studio in Wilson, NC, for businesses anywhere in the U.S.</p><a class="btn" href="#request">Request your website <i aria-hidden="true">↗</i></a></div>
         </div>
       </div>
       <div class="seq" id="seq" role="img" aria-label="A slim monitor turns to face you as you scroll, playing our demo websites for Casita Brewing Co., The Porch and The Cavalier">
@@ -395,6 +414,22 @@ footer nav a:hover{text-decoration:underline}
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 1b · PROOF: where first impressions happen -->
+<section class="s proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <h2 id="proof-h" class="wh">Your first impression happens <em>before they meet you.</em></h2>
+    <p class="lede rv">Before anyone calls, books or walks in, they look you up. Here's what they decide when they do.</p>
+    <ul class="stats">
+      <li class="rv"><span class="n">77%</span><p>of people go to a business's website first, before any other channel.</p><cite>HostingAdvice, 2026</cite></li>
+      <li class="rv"><span class="n">83%</span><p>decide whether a website is trustworthy in under 20 seconds.</p><cite>Clutch, 2025</cite></li>
+      <li class="rv"><span class="n">60%</span><p>think less of a business when its website looks outdated.</p><cite>DreamHost, 2026</cite></li>
+      <li class="rv"><span class="n">39%</span><p>have skipped a business because it had no website. And <b>87%</b> have left a website on the spot because it didn't look trustworthy.</p><cite>DreamHost, 2026 · Clutch, 2025</cite></li>
+    </ul>
+    <p class="close rv">Your business already makes a great impression in person. Your website should make it first.</p>
+    <p class="srcs rv">Sources: <a href="https://www.hostingadvice.com/studies/business-websites-or-social-media/" target="_blank" rel="noopener">HostingAdvice consumer survey</a> (April 2026, 500 U.S. adults); <a href="https://clutch.co/resources/what-trustworthy-websites-look-like-2025" target="_blank" rel="noopener">Clutch website trust survey</a> (June 2025, 263 U.S. consumers); <a href="https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/" target="_blank" rel="noopener">DreamHost Local Business Trust Index</a> (Nov 2025, 1,200+ U.S. consumers).</p>
   </div>
 </section>
 
@@ -428,7 +463,7 @@ footer nav a:hover{text-decoration:underline}
   <div class="wrap">
     <div class="head rv">
       <h2 id="work-h">See what's <em>possible.</em></h2>
-      <p>Demo redesigns for local businesses. Open any of them and scroll it yourself.</p>
+      <p>Demo redesigns of real businesses. Open any of them and scroll it yourself.</p>
     </div>
     <div class="screens">
       <a class="shot" data-tilt="-1" href="https://cavilmediapro.github.io/casita-demo/" target="_blank" rel="noopener">
@@ -456,7 +491,7 @@ footer nav a:hover{text-decoration:underline}
 <!-- 4 · WHY -->
 <section class="s dark why" aria-labelledby="why-h">
   <div class="wrap">
-    <h2 id="why-h" class="wh">We partner with local businesses that know what a <em>quality website</em> is worth.</h2>
+    <h2 id="why-h" class="wh">We partner with businesses that know what a <em>quality website</em> is worth.</h2>
     <div class="grid">
       <div class="rv">
         <p class="sub">A good website does the convincing before a customer ever calls, books or walks in. It:</p>
