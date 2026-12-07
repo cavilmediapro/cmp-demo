@@ -132,18 +132,21 @@ img{max-width:100%}
 .proof .wh{font-size:clamp(44px,6.6vw,108px);font-weight:700;letter-spacing:-.055em;line-height:.92;max-width:14ch;text-wrap:balance;font-variation-settings:"opsz" 96}
 .proof .wh em{font-style:normal;color:var(--shade)}
 .proof .lede{margin-top:clamp(20px,2.4vw,32px);font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:44ch;text-wrap:pretty}
-.stats{list-style:none;margin:clamp(48px,6vw,88px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(24px,3vw,48px)}
+.halves{margin-top:clamp(48px,6vw,88px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(24px,3vw,48px)}
+.half{min-width:0}
+.half h3{font-size:clamp(19px,1.6vw,22px);font-weight:700;letter-spacing:-.02em;margin:0 0 clamp(18px,2vw,26px)}
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,3vw,48px)}
 .stats li{border-top:1px solid var(--ink);padding-top:clamp(18px,2vw,26px);min-width:0}
 .stats .n{display:block;font-size:clamp(64px,7.4vw,120px);font-weight:700;letter-spacing:-.06em;line-height:.9;color:var(--shade);font-variation-settings:"opsz" 96;margin-bottom:16px}
 .stats p{font-size:17px;line-height:1.45;color:var(--ink2);max-width:30ch;text-wrap:pretty}
 .stats p b{font-weight:700;color:var(--ink)}
 .stats cite{display:block;margin-top:14px;font-style:normal;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.stats li:nth-child(2){transition-delay:.08s}.stats li:nth-child(3){transition-delay:.16s}.stats li:nth-child(4){transition-delay:.24s}
+.stats li:nth-child(2){transition-delay:.08s}
 .proof .close{margin-top:clamp(56px,7vw,104px);font-size:clamp(26px,2.8vw,40px);font-weight:550;letter-spacing:-.03em;line-height:1.15;max-width:26ch;text-wrap:balance}
 .proof .srcs{margin-top:clamp(28px,3vw,40px);font-size:13px;line-height:1.5;color:var(--mute);max-width:90ch}
 .proof .srcs a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .proof+.s{padding-top:clamp(56px,7vw,112px)}
-@media (max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.halves{grid-template-columns:1fr}}
 @media (max-width:560px){.stats{grid-template-columns:1fr}.stats p{max-width:none}}
 
 /* ---------- sections ---------- */
@@ -441,15 +444,25 @@ footer nav a:hover{text-decoration:underline}
 <!-- 1b · PROOF: where first impressions happen -->
 <section class="s proof" aria-labelledby="proof-h">
   <div class="wrap">
-    <h2 id="proof-h" class="wh">Your first impression happens <em>before they meet you.</em></h2>
-    <p class="lede rv">Before anyone calls, books or walks in, they look you up. Here's what they decide when they do.</p>
-    <ul class="stats">
-      <li class="rv"><span class="n">77%</span><p>of people go to a business's website first, before any other channel.</p><cite>HostingAdvice, 2026</cite></li>
-      <li class="rv"><span class="n">83%</span><p>decide whether a website is trustworthy in under 20 seconds.</p><cite>Clutch, 2025</cite></li>
-      <li class="rv"><span class="n">60%</span><p>think less of a business when its website looks outdated.</p><cite>DreamHost, 2026</cite></li>
-      <li class="rv"><span class="n">39%</span><p>have skipped a business because it had no website. And <b>87%</b> have left a website on the spot because it didn't look trustworthy.</p><cite>DreamHost, 2026 · Clutch, 2025</cite></li>
-    </ul>
-    <p class="close rv">Your business already makes a great impression in person. Your website should make it first.</p>
+    <h2 id="proof-h" class="wh">What a bad first impression <em>costs you.</em></h2>
+    <p class="lede rv">People look you up before they call, book or walk in. Here's what happens when they find nothing, or something that looks neglected.</p>
+    <div class="halves">
+      <div class="half">
+        <h3 class="rv">If you don't have a website</h3>
+        <ul class="stats">
+          <li class="rv"><span class="n">39%</span><p>have chosen not to visit or buy from a business because it had no website.</p><cite>DreamHost, 2026</cite></li>
+          <li class="rv"><span class="n">72%</span><p>trust a business with a website more than one that's only on social media.</p><cite>HostingAdvice, 2026</cite></li>
+        </ul>
+      </div>
+      <div class="half">
+        <h3 class="rv">If your website looks outdated</h3>
+        <ul class="stats">
+          <li class="rv"><span class="n">87%</span><p>have left a website because it didn't look trustworthy.</p><cite>Clutch, 2025</cite></li>
+          <li class="rv"><span class="n">60%</span><p>think less of a business when its website looks outdated.</p><cite>DreamHost, 2026</cite></li>
+        </ul>
+      </div>
+    </div>
+    <p class="close rv">Your business already makes a great impression in person. Your website should too.</p>
     <p class="srcs rv">Sources: <a href="https://www.hostingadvice.com/studies/business-websites-or-social-media/" target="_blank" rel="noopener">HostingAdvice consumer survey</a> (April 2026, 500 U.S. adults); <a href="https://clutch.co/resources/what-trustworthy-websites-look-like-2025" target="_blank" rel="noopener">Clutch website trust survey</a> (June 2025, 263 U.S. consumers); <a href="https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/" target="_blank" rel="noopener">DreamHost Local Business Trust Index</a> (Nov 2025, 1,200+ U.S. consumers).</p>
   </div>
 </section>
