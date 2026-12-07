@@ -216,6 +216,27 @@ section.s{padding-block:clamp(96px,12vw,168px)}
 .cap span{font-size:14px;color:var(--mute)}
 .cap em{font-style:normal;font-size:15px;font-weight:550;white-space:nowrap}
 .shot:hover .cap em{text-decoration:underline}
+/* before / after switch */
+.ba{position:sticky;z-index:40;top:calc(78px + env(safe-area-inset-top,0px));display:flex;width:max-content;margin:0 0 14px}
+.seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:99px;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 10px 24px -18px rgba(18,23,13,.35)}
+.seg button{position:relative;z-index:1;font:inherit;font-size:15px;font-weight:550;letter-spacing:-.01em;min-width:96px;padding:11px 22px;border:0;border-radius:99px;background:none;color:var(--ink2);cursor:pointer;transition:color .3s}
+.seg button[aria-pressed="true"]{color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--shade);outline-offset:2px}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:99px;background:var(--ink);transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.work.is-before .seg .thumb{transform:translateX(0)}
+.banote{font-size:15px;color:var(--mute);max-width:44ch;margin:0 0 clamp(36px,4.4vw,64px)}
+.ly{position:relative;display:block}
+.phone .ly{border-radius:clamp(11px,2vw,25px);overflow:hidden}
+.ly>.bf{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;pointer-events:none}
+.ly>.bf video,.ly>.bf img{height:100%}
+.work.is-before .ly>.bf{opacity:1}
+.none{display:grid;place-items:center;padding:8%;background:#1b1f1a;color:#cfd5c8;text-align:center;font-size:clamp(14px,1.5vw,22px);line-height:1.35}
+.phone .none{font-size:clamp(10px,1.2vw,15px)}
+.none b{display:block;color:#fff;font-size:1.5em;letter-spacing:-.02em;margin-bottom:.4em}
+[data-v="b"]{display:none}
+.work.is-before [data-v="a"]{display:none}
+.work.is-before [data-v="b"]{display:revert}
+@media (prefers-reduced-motion:reduce){.seg .thumb,.ly>.bf{transition:none}}
 .honest{margin-top:clamp(36px,4vw,56px);font-size:15px;color:var(--mute);max-width:60ch}
 @media (max-width:760px){.shot{column-gap:10px}.shot:nth-child(n) .frame,.shot:nth-child(n) .cap{grid-column:1 / span 9}.shot:nth-child(n) .phone{grid-column:10 / span 3;width:100%}.shot:nth-child(2n) .frame,.shot:nth-child(2n) .cap{grid-column:4 / span 9}.shot:nth-child(2n) .phone{grid-column:1 / span 3}.cap{flex-wrap:wrap;gap:6px 16px}}
 
@@ -465,25 +486,31 @@ footer nav a:hover{text-decoration:underline}
       <h2 id="work-h">See what's <em>possible.</em></h2>
       <p>Demo redesigns of real businesses. Open any of them and scroll it yourself.</p>
     </div>
+    <div class="bazone">
+    <div class="ba">
+      <div class="seg" role="group" aria-label="Show their current sites or our redesigns"><span class="thumb" aria-hidden="true"></span><button type="button" data-ba="before" aria-pressed="false">Before</button><button type="button" data-ba="after" aria-pressed="true">After</button></div>
+    </div>
+    <p class="banote rv" data-v="a">Our redesigns. Tap Before to see each business's current site.</p><p class="banote" data-v="b">Their websites today, captured December 2026.</p>
     <div class="screens">
       <a class="shot" data-tilt="-1" href="https://cavilmediapro.github.io/casita-demo/" target="_blank" rel="noopener">
-        <div class="dev"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>casita-demo · Casita Brewing Co.</span></div><video src="video/casita.mp4" poster="img/cas-1.jpg" muted loop playsinline preload="none" aria-label="Casita Brewing demo homepage being scrolled"></video></div><div class="phone"><video src="video/casita-m.mp4" poster="img/cas-m.jpg" muted loop playsinline preload="none" aria-label="Casita Brewing demo on a phone being scrolled"></video></div></div>
-        <div class="cap"><div><b>Casita Brewing Co.</b><br><span>Brewery and taproom · demo redesign</span></div><em>Open the demo ↗</em></div>
+        <div class="dev"><div class="frame"><div class="bar"><i></i><i></i><i></i><span data-v="a">casita-demo · Casita Brewing Co.</span><span data-v="b">casitabrews.com</span></div><div class="ly"><video src="video/casita.mp4" poster="img/cas-1.jpg" muted loop playsinline preload="none" aria-label="Casita Brewing demo homepage being scrolled"></video><div class="bf"><video src="video/casita-before.mp4" poster="img/cas-b.jpg" muted loop playsinline preload="none" aria-label="casitabrews.com, their current website, being scrolled"></video></div></div></div><div class="phone"><div class="ly"><video src="video/casita-m.mp4" poster="img/cas-m.jpg" muted loop playsinline preload="none" aria-label="Casita Brewing demo on a phone being scrolled"></video><div class="bf"><video src="video/casita-before-m.mp4" poster="img/cas-bm.jpg" muted loop playsinline preload="none" aria-label="casitabrews.com on a phone, being scrolled"></video></div></div></div></div>
+        <div class="cap"><div><b>Casita Brewing Co.</b><br><span data-v="a">Brewery and taproom · demo redesign</span><span data-v="b">Brewery and taproom · current website</span></div><em>Open the demo ↗</em></div>
       </a>
       <a class="shot pl" data-tilt="1" href="https://cavilmediapro.github.io/cavalier-demo/?v=4" target="_blank" rel="noopener">
-        <div class="dev"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>cavalier-demo · The Cavalier</span></div><video src="video/cavalier.mp4" poster="img/cav-1.jpg" muted loop playsinline preload="none" aria-label="The Cavalier demo homepage being scrolled"></video></div><div class="phone"><video src="video/cavalier-m.mp4" poster="img/cav-m.jpg" muted loop playsinline preload="none" aria-label="The Cavalier demo on a phone being scrolled"></video></div></div>
-        <div class="cap"><div><b>The Cavalier</b><br><span>Bar and grill · demo redesign</span></div><em>Open the demo ↗</em></div>
+        <div class="dev"><div class="frame"><div class="bar"><i></i><i></i><i></i><span data-v="a">cavalier-demo · The Cavalier</span><span data-v="b">no website</span></div><div class="ly"><video src="video/cavalier.mp4" poster="img/cav-1.jpg" muted loop playsinline preload="none" aria-label="The Cavalier demo homepage being scrolled"></video><div class="bf none"><p><b>No website.</b>People found it on Yelp, Instagram and a Toast ordering page.</p></div></div></div><div class="phone"><div class="ly"><video src="video/cavalier-m.mp4" poster="img/cav-m.jpg" muted loop playsinline preload="none" aria-label="The Cavalier demo on a phone being scrolled"></video><div class="bf none"><p><b>No website.</b></p></div></div></div></div>
+        <div class="cap"><div><b>The Cavalier</b><br><span data-v="a">Bar and grill · demo redesign</span><span data-v="b">Bar and grill · before: no website</span></div><em>Open the demo ↗</em></div>
       </a>
       <a class="shot" data-tilt="-1" href="https://cavilmediapro.github.io/porch-demo/" target="_blank" rel="noopener">
-        <div class="dev"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>porch-demo · The Porch</span></div><video src="video/porch.mp4" poster="img/por-1.jpg" muted loop playsinline preload="none" aria-label="The Porch demo homepage being scrolled"></video></div><div class="phone"><video src="video/porch-m.mp4" poster="img/por-m.jpg" muted loop playsinline preload="none" aria-label="The Porch demo on a phone being scrolled"></video></div></div>
-        <div class="cap"><div><b>The Porch</b><br><span>Restaurant and bar · demo redesign</span></div><em>Open the demo ↗</em></div>
+        <div class="dev"><div class="frame"><div class="bar"><i></i><i></i><i></i><span data-v="a">porch-demo · The Porch</span><span data-v="b">theporchofwilson.com</span></div><div class="ly"><video src="video/porch.mp4" poster="img/por-1.jpg" muted loop playsinline preload="none" aria-label="The Porch demo homepage being scrolled"></video><div class="bf"><video src="video/porch-before.mp4" poster="img/por-b.jpg" muted loop playsinline preload="none" aria-label="theporchofwilson.com, their current website, being scrolled"></video></div></div></div><div class="phone"><div class="ly"><video src="video/porch-m.mp4" poster="img/por-m.jpg" muted loop playsinline preload="none" aria-label="The Porch demo on a phone being scrolled"></video><div class="bf"><video src="video/porch-before-m.mp4" poster="img/por-bm.jpg" muted loop playsinline preload="none" aria-label="theporchofwilson.com on a phone, being scrolled"></video></div></div></div></div>
+        <div class="cap"><div><b>The Porch</b><br><span data-v="a">Restaurant and bar · demo redesign</span><span data-v="b">Restaurant and bar · current website</span></div><em>Open the demo ↗</em></div>
       </a>
       <a class="shot pl" data-tilt="1" href="https://cavilmediapro.github.io/daniels-demo/" target="_blank" rel="noopener">
-        <div class="dev"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>daniels-demo · Daniel's Casual Fine Dining</span></div><video src="video/daniels.mp4" poster="img/dan-1.jpg" muted loop playsinline preload="none" aria-label="Daniel's Casual Fine Dining demo homepage being scrolled"></video></div><div class="phone"><video src="video/daniels-m.mp4" poster="img/dan-m.jpg" muted loop playsinline preload="none" aria-label="Daniel's Casual Fine Dining demo on a phone being scrolled"></video></div></div>
-        <div class="cap"><div><b>Daniel's Casual Fine Dining</b><br><span>Restaurant · demo redesign</span></div><em>Open the demo ↗</em></div>
+        <div class="dev"><div class="frame"><div class="bar"><i></i><i></i><i></i><span data-v="a">daniels-demo · Daniel's Casual Fine Dining</span><span data-v="b">danielsfinedining.com</span></div><div class="ly"><video src="video/daniels.mp4" poster="img/dan-1.jpg" muted loop playsinline preload="none" aria-label="Daniel's Casual Fine Dining demo homepage being scrolled"></video><div class="bf"><video src="video/daniels-before.mp4" poster="img/dan-b.jpg" muted loop playsinline preload="none" aria-label="danielsfinedining.com, their current website, being scrolled"></video></div></div></div><div class="phone"><div class="ly"><video src="video/daniels-m.mp4" poster="img/dan-m.jpg" muted loop playsinline preload="none" aria-label="Daniel's Casual Fine Dining demo on a phone being scrolled"></video><div class="bf"><video src="video/daniels-before-m.mp4" poster="img/dan-bm.jpg" muted loop playsinline preload="none" aria-label="danielsfinedining.com on a phone, being scrolled"></video></div></div></div></div>
+        <div class="cap"><div><b>Daniel's Casual Fine Dining</b><br><span data-v="a">Restaurant · demo redesign</span><span data-v="b">Restaurant · current website</span></div><em>Open the demo ↗</em></div>
       </a>
     </div>
-    <p class="honest rv">These are demo redesigns we made to show what's possible. They aren't paid client work.</p>
+    </div>
+    <p class="honest rv">These are demo redesigns we made to show what's possible. They aren't paid client work. Before shows each business's own website as it was in December 2026.</p>
     <div class="cta-row rv"><a class="btn" href="#request">Request your website <i aria-hidden="true">↗</i></a><span class="note">Yours could be next on this list.</span></div>
   </div>
 </section>
@@ -738,8 +765,16 @@ footer nav a:hover{text-decoration:underline}
   if(!reduce&&io){amt.textContent='0';new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!counted){counted=true;o.disconnect();var t0=null;setTimeout(function(){requestAnimationFrame(function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);amt.textContent=Math.round(1500*e).toLocaleString('en-US');if(k<1)requestAnimationFrame(step)})},650)}},{threshold:.4}).observe(rc)}
 
   /* work demos only play while on screen */
-  var wv=[].slice.call(d.querySelectorAll('.shot video'));
-  if(io&&!reduce){var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.25});wv.forEach(function(v){vio.observe(v)})}
+  var wv=[].slice.call(d.querySelectorAll('.shot video')),work=d.getElementById('work'),seen=new Set();
+  function live(v){return !!v.closest('.bf')===work.classList.contains('is-before')}
+  function sync(v){if(!reduce&&seen.has(v)&&live(v)){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
+  if(io&&!reduce){var vio=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target);sync(e.target)})},{threshold:.25});wv.forEach(function(v){vio.observe(v)})}
+  [].forEach.call(d.querySelectorAll('[data-ba]'),function(b){b.addEventListener('click',function(){
+    var before=b.dataset.ba==='before';if(before===work.classList.contains('is-before'))return;
+    work.classList.toggle('is-before',before);
+    [].forEach.call(d.querySelectorAll('[data-ba]'),function(x){x.setAttribute('aria-pressed',String(x===b))});
+    wv.forEach(function(v){if(live(v)){try{v.currentTime=0}catch(e){}}sync(v)});
+  })});
 
   /* how it works: the line fills to the middle of the screen; each step lights up as it passes */
   (function(){
