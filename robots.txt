@@ -1,4 +1,3 @@
-# Crawlers are allowed so they can read the noindex tag.
 User-agent: *
 Allow: /
 
