@@ -11,9 +11,73 @@ body{margin:0;min-height:100svh;display:grid;place-items:center;background:#0F1A
 font-family:"Bricolage Grotesque",system-ui,sans-serif;padding:24px max(20px,env(safe-area-inset-left,0px))}
 main{max-width:34ch}h1{font-size:clamp(44px,9vw,96px);font-weight:700;letter-spacing:-.05em;line-height:.95;margin:0 0 20px}
 h1 em{font-style:normal;color:#DCEF6A}p{font-size:18px;line-height:1.5;color:rgba(242,237,225,.82);margin:0 0 28px}
-a{display:inline-block;background:#F2EDE1;color:#12170D;text-decoration:none;font-weight:550;padding:14px 22px;border-radius:999px}
-</style></head><body><main>
+main a{display:inline-block;background:#F2EDE1;color:#12170D;text-decoration:none;font-weight:550;padding:14px 22px;border-radius:999px}
+
+/* site menu: same as cavilmediapro.com (dropdown on phones + tablets) */
+html{scroll-padding-top:100px}
+body{padding-top:calc(84px + env(safe-area-inset-top,0px))}
+.nav{position:fixed;z-index:50;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:99px;background:rgba(255,253,248,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(18,23,13,.12),0 14px 34px -20px rgba(18,23,13,.35);width:max-content;max-width:calc(100% - 24px);font:15px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:#12170D}
+.nav .logo{flex:none;display:flex;align-items:center;height:36px;margin-right:12px}
+.nav .logo img{height:19px;width:auto;display:block}
+.nav .logo .ic{display:none}
+.nav .links{display:flex;gap:2px}
+.nav .links a{white-space:nowrap;font-size:15px;text-decoration:none;padding:8px 12px;border-radius:99px;color:#2E3529;transition:background .2s}
+.nav .links a:hover{background:#EDE5D6}
+.nav .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:12px;min-height:0;padding:5px 5px 5px 16px;margin-left:6px;border-radius:99px;background:#12170D;color:#F6F2EA;text-decoration:none;font-weight:550;font-size:15px;transition:transform .35s cubic-bezier(.22,1,.36,1),background .25s}
+.nav .btn i{width:30px;height:30px;border-radius:50%;background:#DCEF6A;color:#12170D;display:grid;place-items:center;font-style:normal;font-size:15px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.nav .btn:hover{background:#24463F;transform:translateY(-2px)}
+.nav .btn:hover i{transform:rotate(45deg)}
+.nav a:focus-visible,.nav button:focus-visible,.mnav a:focus-visible{outline:2px solid #24463F;outline-offset:3px;border-radius:99px}
+.nav button.mt{display:none}
+.mnav{display:none}
+@media (max-width:1060px){.nav .links a{padding:8px 8px}}
+@media (max-width:900px){
+.nav .links{display:none}
+.nav button.mt{display:grid;place-content:center;gap:5px;flex:none;width:40px;height:40px;margin-left:4px;padding:0;border:0;border-radius:50%;background:#EDE5D6;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nav .mt span{display:block;width:16px;height:1.6px;border-radius:2px;background:#12170D;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.nav .mt[aria-expanded="true"] span:first-child{transform:translateY(3.3px) rotate(45deg)}
+.nav .mt[aria-expanded="true"] span:last-child{transform:translateY(-3.3px) rotate(-45deg)}
+.mnav{display:block;position:fixed;z-index:49;top:calc(72px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));max-width:560px;margin:0 auto;padding:10px;border-radius:26px;background:rgba(255,253,248,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(18,23,13,.12),0 24px 48px -24px rgba(18,23,13,.4);font-family:"Bricolage Grotesque",system-ui,sans-serif;text-align:left;transform-origin:top center;opacity:0;transform:translateY(-8px) scale(.98);visibility:hidden;transition:opacity .25s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1),visibility 0s .35s}
+.mnav[hidden]{display:block!important}
+.mnav.open{opacity:1;transform:none;visibility:visible;transition:opacity .25s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1),visibility 0s}
+.mnav nav{display:flex;flex-direction:column;padding:0 4px}
+.mnav nav a{display:block;background:none;font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.2;color:#12170D;text-decoration:none;padding:12px 10px;border-radius:0}
+.mnav nav a+a{border-top:1px solid rgba(18,23,13,.12)}
+.mnav a.mag{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:14px 14px 14px 16px;border-radius:18px;background:#0F1A16;color:#F2EDE1;text-decoration:none;line-height:1.2;font-weight:400}
+.mnav .mag span{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;row-gap:2px}
+.mnav .mag b{font-size:13px;font-weight:600;line-height:1;padding:4px 6px 3px;border-radius:99px;background:#DCEF6A;color:#12170D}
+.mnav .mag strong{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.mnav .mag small{grid-column:1/-1;font-size:14px;color:rgba(242,237,225,.7)}
+.mnav .mag i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#DCEF6A;color:#12170D;font-style:normal}
+}
+@media (max-width:560px){.nav{gap:4px;padding-left:14px}.nav .logo{margin-right:4px}.nav .logo .wm{display:none}.nav .logo .ic{display:block;height:18px}.nav .btn{margin-left:2px}.nav button.mt{width:38px;height:38px;margin-left:2px}}
+@media (max-width:420px){.nav .btn{font-size:14px;padding-left:12px}}
+@media (prefers-reduced-motion:reduce){.mnav,.mnav.open,.nav .mt span,.nav .btn,.nav .btn i{transition:none}}
+</style></head><body>
+<header class="nav" aria-label="Main">
+  <a class="logo" href="/" aria-label="Cavil Media Pro home"><img class="wm" src="/img/logo/cavil-media-pro-wordmark-day.svg" alt="Cavil Media Pro" width="169" height="19"><img class="ic" src="/img/logo/cmp-day-tight.svg" alt="" width="58" height="18"></a>
+  <nav class="links"><a href="/#work">Work</a><a href="/#team">Team</a><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="/meta/">Meta Ads Guide</a></nav>
+  <a class="btn" href="/#request">Request your website <i aria-hidden="true">↗</i></a>
+  <button class="mt" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button>
+</header>
+<div class="mnav" id="mnav" hidden>
+  <nav aria-label="Main (mobile)"><a href="/#work">Work</a><a href="/#team">Team</a><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></nav>
+  <a class="mag" href="/meta/"><span><b>Free</b><strong>Meta Ads Guide</strong><small>Free checklist · full guide $27</small></span><i aria-hidden="true">↗</i></a>
+</div>
+<main>
 <h1>This page <em>isn't here.</em></h1>
 <p>The link may be old or mistyped. Everything about working with us is on the homepage.</p>
 <a href="/">Go to the homepage</a>
-</main></body></html>
+</main><script>
+/* site menu dropdown (phones + tablets) */
+(function(){
+var b=document.querySelector(".nav .mt"),m=document.getElementById("mnav");if(!b||!m)return;
+function set(o,focus){b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Close menu":"Open menu");m.classList.toggle("open",o);if(o){var nv=document.querySelector(".nav");if(nv)m.style.maxWidth=nv.offsetWidth+"px";m.hidden=false;}else{setTimeout(function(){if(!m.classList.contains("open"))m.hidden=true},360);if(focus)b.focus();}}
+b.addEventListener("click",function(e){e.stopPropagation();set(b.getAttribute("aria-expanded")!=="true")});
+m.addEventListener("click",function(e){if(e.target.closest("a,button"))set(false)});
+document.addEventListener("click",function(e){if(m.classList.contains("open")&&!m.contains(e.target))set(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open"))set(false,true)});
+matchMedia("(min-width:901px)").addEventListener("change",function(q){if(q.matches)set(false)});
+})();
+</script>
+</body></html>
