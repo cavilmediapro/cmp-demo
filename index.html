@@ -236,7 +236,9 @@ section.s{padding-block:clamp(96px,12vw,168px)}
 .dev{display:contents}
 .shot .frame,.shot .phone{grid-row:1}
 .shot .cap{grid-row:2}
-.shot:nth-child(1) .frame,.shot:nth-child(1) .cap{grid-column:1 / span 8}
+.shot:nth-child(1) .frame,.shot:nth-child(1) .cap,.shot:nth-child(5) .frame,.shot:nth-child(5) .cap{grid-column:1 / span 8}
+.shot:nth-child(5) .phone{grid-column:9 / span 3}
+.ctag{display:inline-block;vertical-align:3px;margin-left:6px;font-style:normal;font-size:12px;font-weight:600;line-height:1;padding:5px 8px 4px;border-radius:99px;background:var(--citron);color:var(--ink)}
 .shot:nth-child(1) .phone{grid-column:9 / span 3}
 .shot:nth-child(2) .frame,.shot:nth-child(2) .cap{grid-column:5 / span 8}
 .shot:nth-child(2) .phone{grid-column:2 / span 3}
@@ -622,14 +624,18 @@ html{overflow-x:clip}
   <div class="wrap">
     <div class="head rv">
       <h2 id="work-h">Same businesses. <em>Better first impression.</em></h2>
-      <p>Switch between Before and After to see the difference. Open any demo and scroll it yourself.</p>
+      <p>Switch between Before and After to see the difference. Open any site and scroll it yourself.</p>
     </div>
     <div class="bazone">
     <div class="ba">
       <div class="seg" role="group" aria-label="Show their current sites or our redesigns"><span class="thumb" aria-hidden="true"></span><button type="button" data-ba="before" aria-pressed="false">Before</button><button type="button" data-ba="after" aria-pressed="true">After</button></div>
     </div>
-    <p class="banote rv" data-v="a">Our redesigns. Tap Before to see each business's current site.</p><p class="banote" data-v="b">Their websites today, captured December 2026.</p>
+    <p class="banote rv" data-v="a">Our work. Tap Before to see what each business had.</p><p class="banote" data-v="b">Their websites before us, captured December 2026.</p>
     <div class="screens">
+      <a class="shot is-client" data-tilt="1" href="https://ashleysspraying.com/" target="_blank" rel="noopener">
+        <div class="dev"><div class="frame"><div class="bar"><i></i><i></i><i></i><span data-v="a">ashleysspraying.com</span><span data-v="b">ashleysspraying.wixsite.com</span></div><div class="ly"><video src="video/ashleys.mp4" poster="img/ash-1.jpg" muted loop playsinline preload="none" aria-label="ashleysspraying.com, the site we built, being scrolled"></video><div class="bf"><video src="video/ashleys-before.mp4" poster="img/ash-b.jpg" muted loop playsinline preload="none" aria-label="Ashley's Spraying's old Wix site being scrolled"></video></div></div></div><div class="phone"><div class="ly"><video src="video/ashleys-m.mp4" poster="img/ash-m.jpg" muted loop playsinline preload="none" aria-label="ashleysspraying.com on a phone being scrolled"></video><div class="bf"><video src="video/ashleys-before-m.mp4" poster="img/ash-bm.jpg" muted loop playsinline preload="none" aria-label="Ashley's Spraying's old Wix site on a phone being scrolled"></video></div></div></div></div>
+        <div class="cap"><div><b>Ashley's Spraying</b> <i class="ctag">Client</i><br><span data-v="a">Lawn care, Eastern NC · live client website</span><span data-v="b">Lawn care, Eastern NC · their old Wix site</span></div><em>Visit the site ↗</em></div>
+      </a>
       <a class="shot" data-tilt="-1" href="https://cavilmediapro.github.io/casita-demo/" target="_blank" rel="noopener">
         <div class="dev"><div class="frame"><div class="bar"><i></i><i></i><i></i><span data-v="a">casita-demo · Casita Brewing Co.</span><span data-v="b">casitabrews.com</span></div><div class="ly"><video src="video/casita.mp4" poster="img/cas-1.jpg" muted loop playsinline preload="none" aria-label="Casita Brewing demo homepage being scrolled"></video><div class="bf"><video src="video/casita-before.mp4" poster="img/cas-b.jpg" muted loop playsinline preload="none" aria-label="casitabrews.com, their current website, being scrolled"></video></div></div></div><div class="phone"><div class="ly"><video src="video/casita-m.mp4" poster="img/cas-m.jpg" muted loop playsinline preload="none" aria-label="Casita Brewing demo on a phone being scrolled"></video><div class="bf"><video src="video/casita-before-m.mp4" poster="img/cas-bm.jpg" muted loop playsinline preload="none" aria-label="casitabrews.com on a phone, being scrolled"></video></div></div></div></div>
         <div class="cap"><div><b>Casita Brewing Co.</b><br><span data-v="a">Brewery and taproom · demo redesign</span><span data-v="b">Brewery and taproom · current website</span></div><em>Open the demo ↗</em></div>
@@ -648,7 +654,7 @@ html{overflow-x:clip}
       </a>
     </div>
     </div>
-    <p class="honest rv">These are demo redesigns we made to show what's possible. They aren't paid client work, and we're not affiliated with or endorsed by these businesses. Their names and photos belong to them. Before shows each business's own website as it was in December 2026.</p>
+    <p class="honest rv">Ashley's Spraying is a client website we designed and built. The others are demo redesigns we made to show what's possible. They aren't paid client work, and we're not affiliated with or endorsed by these businesses. Their names and photos belong to them. Before shows each business's own website as it was in December 2026.</p>
     <div class="cta-row rv"><a class="btn" href="#request">Request your website <i aria-hidden="true">↗</i></a><span class="note">Yours could be next on this list.</span></div>
   </div>
 </section>
