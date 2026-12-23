@@ -561,6 +561,8 @@ html{overflow-x:clip}
 .pm-map .pm-d30{margin-top:clamp(4px,1vw,12px);display:flex;align-items:center;gap:clamp(6px,1vw,12px);background:var(--citron);color:var(--ink);border-radius:clamp(8px,1vw,14px);padding:clamp(7px,1.2vw,15px) clamp(9px,1.4vw,18px);font-size:clamp(10px,1.3vw,17px);font-weight:600}
 .pm-map .pm-d30 b{background:var(--ink);color:var(--citron);border-radius:99px;padding:2px 10px;font-size:.85em;white-space:nowrap}
 .pm-cap .pm-old{opacity:.62;font-size:15px}
+.pm-close{margin-top:clamp(48px,6vw,88px);font-size:clamp(26px,2.8vw,40px);font-weight:550;letter-spacing:-.03em;line-height:1.15;max-width:26ch;text-wrap:balance}.pm-close em{font-style:normal;color:var(--citron)}
+.pm .cta-row{margin-top:clamp(20px,2.4vw,32px)}
 /* the browser window */
 .pm-screen{margin:0;display:flex;flex-direction:column;background:#fff;color:#111;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(6,18,15,.6);min-width:0}
 .pm-bar{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#F6F3EC;font-size:13px;font-weight:500;color:#4a4a4a}
@@ -707,12 +709,14 @@ html{overflow-x:clip}
 <div class="edge t" aria-hidden="true"><svg class="l2" data-px="-.05" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,120 C220,80 520,170 760,128 S1240,70 1440,132 V-2 H0Z"/></svg><svg class="l1" data-px=".04" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,96 C300,150 520,60 800,84 S1220,160 1440,84 V-2 H0Z"/></svg><svg class="l0" data-px="-.02" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,60 C260,10 430,20 700,70 S1190,120 1440,50 V-2 H0Z"/></svg></div>
 <div class="edge b flip" aria-hidden="true"><svg class="l2" data-px="-.05" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,40 C220,80 520,-10 760,32 S1240,90 1440,28 V162 H0Z"/></svg><svg class="l1" data-px=".04" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,64 C300,10 520,100 800,76 S1220,0 1440,76 V162 H0Z"/></svg><svg class="l0" data-px="-.02" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,100 C260,150 430,140 700,90 S1190,40 1440,110 V162 H0Z"/></svg></div>
 <div class="wrap">
- <div class="pm-phead"><h2 id="pm-h">Your customers have questions they'll never ask you. <em>Your website has to answer them.</em></h2><p>So before we design anything, we go find them: in your reviews, your competitors' reviews, the questions people search, and what your team hears every week. Then every page answers them.</p></div>
+ <div class="pm-phead"><h2 id="pm-h">Anyone can get you online. <em>We build for the moment someone decides.</em></h2><p>Your customers already did the hard part. They told someone about you. What happens next takes about five seconds: a stranger looks you up and decides whether you're worth it. Here's how we build for those five seconds.</p></div>
  <div class="pm-row">
   <div><div class="pm-list pm-lg" data-list></div><div class="pm-lg" data-ctrl></div></div>
   <figure class="pm-screen"><div class="pm-bar"><span class="pm-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pm-names" data-names></span><span>Demo site</span></div><div class="pm-view" data-view></div></figure>
   <div class="pm-sm"><div class="pm-one pm-sm pm-cap" data-one aria-live="polite"></div><div data-ctrl></div></div>
  </div>
+ <p class="pm-close">Functional websites are cheap. <em>Being chosen isn't.</em></p>
+ <div class="cta-row"><a class="btn" href="#request">See what yours could say <i aria-hidden="true">↗</i></a></div>
 </div>
 </section>
 
@@ -1027,10 +1031,11 @@ html{overflow-x:clip}
 var d=document;
 /* [no., headline, the usual way, what we do, example, what you get, window name, media] */
 var CAP=[
- ["01","We read your customers first.","The usual way: start from a template and the owner's notes.","We read at least 30 of your reviews across the web before we design anything, then write your site in your customers' own words.","Daniel's introduces its signature dishes in guests' words, straight from their reviews.","Your site sells what customers already love about you.","Daniel's","v:reviews"],
- ["02","A look made only for you.","The usual way: the same theme for every client, in new colors.","We check every new design against every site we've built, so no two share a look.","Four of our demos. Nothing alike.","You don't look like the competitor down the street.","Four demos, four looks","g"],
- ["03","One moment built around you.","The usual way: stock sliders and the same fade-ins as everyone else.","We find what you're proudest of and build one signature moment around it.","The Cavalier's signature burger comes apart layer by layer.","People remember you, and talk about you.","The Cavalier","v:cavalier"],
- ["04","We keep what you've already earned.","The usual way: switch on the new site and hope.","Every page of your old site gets pointed to its new home, so your Google rankings carry over. Then we check the results 30 days after launch.","","You don't lose search traffic, and you see proof it's working.","Moving your old site","m"]];
+ ["01","We start where you're best.","The usual way: a welcome message and a stock photo.","Your site opens on the moment people fall for you, with one line right under it, so visitors lean in before they scroll.","The Porch opens on a night out, not a list of hours.","People want in within the first five seconds.","The Porch","f:porch-v2:por-1-v2"],
+ ["02","We prove it. We don't say it.","The usual way: words like \u201cquality\u201d and \u201cprofessional\u201d that nobody believes.","We read at least 30 of your reviews, then put your customers' own words next to the promises they back up.","Daniel's introduces its signature dishes in guests' words, straight from their reviews.","Visitors believe what they heard about you.","Daniel's","v:reviews"],
+ ["03","We make them feel it before they arrive.","The usual way: a list of services.","We write scenes, not features: what it's like to walk in, sit down and stay. When visitors can picture it, they want it.","","People choose how you'll make them feel, not your hours.","Casita Brewing Co.","f:casita:cas-1"],
+ ["04","We make you the obvious choice.","The usual way: the same theme for every client, so everyone gets judged on price.","We find the one thing only you can claim and build the site around it. Every design is checked against every site we've built, so no two look alike.","Four of our demos. Nothing alike.","You stop being compared and start being chosen.","Four demos, four looks","g"],
+ ["05","We build something you're proud to send.","The usual way: a site you introduce with \u201cit's a bit outdated.\u201d","We build one signature moment around what you're proudest of, so the link your customers pass on backs them up.","The Cavalier's signature burger comes apart layer by layer.","People remember you, talk about you, and send their friends.","The Cavalier","v:cavalier"]];
 var N=CAP.length;
 var DEMOS=[["daniels","Daniel's"],["casita","Casita Brewing Co."],["cavalier","The Cavalier"],["porch","The Porch"]];
 var MAP=[["/menu.html","/menu"],["/about-us.php","/our-story"],["/events-calendar","/whats-on"],["/contact-us","/visit"]];
@@ -1053,7 +1058,8 @@ function pPlayer(cls,html,DUR){var el=d.createElement('div');el.className='pm-pa
   ended:function(){return done},warm:function(){},bind:function(f){cb=f}}}
 function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 var P=CAP.map(function(c){var m=c[7],p;
- if(m.charAt(0)==='v'){var v=vid(m.slice(2));view.appendChild(v);p=vPlayer(v)}
+ if(m.charAt(0)==='f'){var fp=m.split(':'),fv=vid('x');fv.src='video/'+fp[1]+'.mp4';fv.poster='img/'+fp[2]+'.jpg';view.appendChild(fv);p=vPlayer(fv)}
+ else if(m.charAt(0)==='v'){var v=vid(m.slice(2));view.appendChild(v);p=vPlayer(v)}
  else if(m==='g'){p=pPlayer('pm-grid',DEMOS.map(function(x,i){return '<figure style="animation-delay:'+(.2+i*.45)+'s"><img src="img/pm-'+x[0]+'.jpg" alt="" loading="lazy"><figcaption>'+esc(x[1])+'</figcaption></figure>'}).join(''),5200);view.appendChild(p.el)}
  else{p=pPlayer('pm-map','<div class="pm-hd pm-a" style="animation-delay:.1s"><span>Old page</span><span></span><span>New page</span></div>'+MAP.map(function(r,i){return '<div class="pm-r pm-a" style="animation-delay:'+(.5+i*.55)+'s"><span>'+r[0]+'</span><em>&rarr;</em><span>'+r[1]+'</span></div>'}).join('')+'<div class="pm-d30 pm-a" style="animation-delay:3.1s"><b>Day 30</b><span>Results checked against the old site</span></div>',6200);view.appendChild(p.el)}
  return p});
