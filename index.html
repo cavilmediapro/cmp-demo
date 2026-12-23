@@ -146,13 +146,13 @@ img{max-width:100%}
 .hero .side p .ln{padding-bottom:.22em;margin-bottom:-.22em}
 .hero .side p .ln>span{transform:translateY(125%)}
 .hero .side .btn{opacity:0}
-.hero .hsub p{font-size:clamp(27px,2.75vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.032em;color:var(--ink);max-width:20ch;text-wrap:balance}
-.hero .hsub p em{font-style:normal;color:var(--shade)}
+.hero .hsub p{font-size:clamp(36px,4.1vw,70px);font-weight:700;line-height:.98;letter-spacing:-.05em;color:var(--ink);max-width:10.5ch;text-wrap:balance}
+.hero .hsub p em{font-style:normal;color:var(--ink);padding:0 .08em;margin:0 -.08em;background:linear-gradient(var(--citron2),var(--citron2)) 0 94%/calc(var(--hl,1)*100%) .26em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media (max-width:900px){
 .hero .copy{padding-top:calc(96px + env(safe-area-inset-top,0px))}
 .hero .stack{font-size:min(calc((100vw - 32px) / 7.2),8.6vh)}
 .hero .stack .ml{display:block}
-.hero .hsub{gap:20px}.hero .hsub p{font-size:22px;max-width:none}
+.hero .hsub{gap:22px}.hero .hsub p{font-size:min(calc((100vw - 32px) / 7.4),6.1vh,64px);max-width:11ch}
 }
 .hero .scene{position:absolute;inset:0}
 .hero .reel{position:absolute;z-index:1;left:0;top:0;width:100px;height:100px;border-radius:30px;overflow:hidden;background:var(--deep);box-shadow:0 30px 60px -30px rgba(18,23,13,.55);will-change:transform,width,height}
@@ -616,7 +616,7 @@ html{overflow-x:clip}
 
     <div class="side" id="side">
       <div class="hsub">
-        <p>We’ll build you a website <em>as good as what they’ve heard.</em></p>
+        <p>We build the website that <em>wins that moment.</em></p>
         <a class="btn" href="#request">Start with a free intro call <i aria-hidden="true">↗</i></a>
       </div>
     </div>
@@ -1156,7 +1156,7 @@ matchMedia("(min-width:901px)").addEventListener("change",function(q){if(q.match
     sp.innerHTML=words.map(w=>'<span class="w">'+(w.em?'<em>'+w.t+'</em>':w.t)+'</span>').join(' ');
     const rows=[]; let y=null;
     sp.querySelectorAll('.w').forEach(el=>{if(el.offsetTop!==y){rows.push([]);y=el.offsetTop}rows[rows.length-1].push(el.innerHTML)});
-    sp.innerHTML=rows.map(r=>'<span class="ln"><span>'+r.join(' ')+'</span></span>').join('');
+    sp.innerHTML=rows.map(r=>'<span class="ln"><span>'+r.join(' ').replace(/<\/em> <em>/g,' ')+'</span></span>').join('');
     SL=[...sp.querySelectorAll('.ln>span')];
   };
   sp.setAttribute('aria-label',sp.textContent);
@@ -1219,7 +1219,8 @@ matchMedia("(min-width:901px)").addEventListener("change",function(q){if(q.match
       const on=p>.59&&p<.86; side.style.opacity=on?1:0; side.style.visibility=on?'visible':'hidden';
       SL.forEach((l,i)=>{const n=seg(.6+i*.015,.67+i*.015), o=seg(.8+i*.01,.84+i*.01);
         l.style.transform='translateY('+(o>0?-o*127:(1-n)*125).toFixed(1)+'%)'});
-      const bi=seg(.66,.73), bo=seg(.8,.84);
+      sp.style.setProperty('--hl',seg(.65,.71).toFixed(3));
+      const bi=seg(.72,.78), bo=seg(.8,.84);
       sbtn.style.opacity=(bi*(1-bo)).toFixed(3); sbtn.style.transform='translateY('+((1-bi)*18-bo*18).toFixed(1)+'px)';
     }
     /* the monitor sits right under headline 1, then 2, then 3, turning a little more each time */
