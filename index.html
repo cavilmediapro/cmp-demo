@@ -61,6 +61,17 @@
 /* team bios */
 .person p.bio{font-size:16px;line-height:1.6;color:var(--ink2);margin-top:12px;max-width:42ch}
 @media (max-width:640px){#team .team{grid-template-columns:minmax(0,1fr);gap:48px}#team .person{display:grid;grid-template-columns:116px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:18px}#team .person .ph{grid-row:1/3;align-self:center}#team .person h3{margin-top:0;align-self:end;font-size:22px}#team .person p{align-self:start}#team .person p.bio{grid-column:1/-1;max-width:62ch;margin-top:18px}}
+.hero .hsub p.hwhat{text-wrap:pretty;font-size:clamp(16px,1.3vw,19px);font-weight:500;letter-spacing:0;line-height:1.4;color:var(--ink2);max-width:30ch;margin-top:-6px}
+.prow .pstat{margin-top:16px;font-size:16px;line-height:1.45;color:var(--ink2);max-width:44ch;padding-top:14px;border-top:1px solid var(--line)}
+.prow .pstat b{display:block;font-size:clamp(34px,3.4vw,52px);font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--shade);margin-bottom:6px}
+.prow .pstat cite{display:block;margin-top:8px;font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.wyg .srcs{margin-top:20px;font-size:13px;line-height:1.5;color:var(--mute);max-width:62ch}.wyg .srcs a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.receipt .vs{margin-top:14px;font-size:15px;line-height:1.45;color:var(--ink2);max-width:40ch}
+.req .rq{margin:28px 0;padding-left:18px;border-left:3px solid var(--shade);max-width:36ch}
+.req .rq blockquote{margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.35;font-weight:550;letter-spacing:-.015em}
+.req .rq figcaption{margin-top:10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#beyond .edge.b,#beyond+.req .edge.t{display:none}
+#beyond+.req{margin-top:-1px;box-shadow:inset 0 1px 0 rgba(242,237,225,.14)}
 </style>
 <style>
 :root{
@@ -471,12 +482,6 @@ form{background:var(--paper);color:var(--ink);border-radius:20px;padding:clamp(2
 .f input:focus,.f textarea:focus{outline:2px solid var(--shade);outline-offset:1px;border-color:transparent}
 form .btn{justify-self:start;margin-top:6px}
 .sent{grid-column:1 / -1;font-size:16px;padding:14px 16px;border-radius:12px;background:var(--sand)}
-.sent.fail{background:#F6E1DA}
-.err{margin:0;font-size:14px;color:#A3341F}
-.f [aria-invalid="true"]{border-color:#A3341F}
-.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-form{position:relative}
-.sent a{color:inherit}
 @media (max-width:860px){.req .grid{grid-template-columns:1fr}}
 @media (max-width:520px){form{grid-template-columns:1fr}}
 
@@ -593,6 +598,85 @@ html{overflow-x:clip}
  .pm-bar{font-size:12px;padding:8px 12px}
 }
 @media (prefers-reduced-motion:reduce){.pm *,.pm *::before,.pm *::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}}
+
+/* stats: compact on phones */
+.proof details.srcs summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:2px}
+.proof details.srcs summary::-webkit-details-marker{display:none}
+.proof details.srcs summary::after{content:"+";font-size:15px;line-height:1;text-decoration:none}
+.proof details.srcs[open] summary::after{content:"–"}
+.proof details.srcs p{margin-top:10px}
+@media (max-width:700px){
+ .s.proof{padding-block:88px}
+ .proof .lede{margin-top:16px}
+ .stats.lead{margin-top:32px}
+ .halves{margin-top:36px;gap:32px}
+ .half h3{margin-bottom:12px;font-size:18px}
+ .stats{grid-template-columns:1fr;gap:0}
+ .stats li{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+ .stats li:first-child{border-top-color:var(--ink)}
+ .stats .n{grid-row:1/3;font-size:40px;margin:0;letter-spacing:-.05em}
+ .stats p{font-size:16px;line-height:1.4;max-width:none}
+ .stats cite{margin-top:4px;font-size:11px}
+ .stats.lead li{display:block;padding-top:16px}
+ .stats.lead .n{font-size:60px;margin-bottom:8px}
+ .stats.lead p{font-size:17px}
+ .proof .close{margin-top:44px;font-size:24px}
+ .proof .srcs{margin-top:20px}
+}
+
+/* most websites vs ours */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.versus .wh{font-size:clamp(40px,5.6vw,92px);font-weight:700;letter-spacing:-.055em;line-height:.94;max-width:17ch;text-wrap:balance;font-variation-settings:"opsz" 96}
+.versus .wh em{font-style:normal;color:var(--shade)}
+.versus .lede{margin-top:clamp(20px,2.4vw,32px);font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:46ch;text-wrap:pretty}
+.vs-q{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px;max-width:760px}
+.vs-q li{padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55);font-size:clamp(16px,1.4vw,19px);font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.vs-leave{margin-top:clamp(22px,2.6vw,32px);font-size:clamp(20px,2vw,28px);letter-spacing:-.02em;line-height:1.2;color:var(--ink2);max-width:30ch}
+.vs-leave b{color:var(--ink);font-weight:700}
+.vs-stat{margin-top:12px;font-size:14px;line-height:1.5;color:var(--mute);max-width:72ch}
+.vs-stat em{font-style:normal;font-weight:700;color:var(--shade)}
+.vs-stat cite{font-style:normal;white-space:nowrap}
+.vs-stat cite::before{content:"· "}
+.vs-t{margin-top:clamp(40px,5vw,72px);width:100%;max-width:980px;border-collapse:collapse;table-layout:fixed}
+.vs-t th{text-align:left;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:0 16px 14px 0;border-bottom:1px solid var(--ink)}
+.vs-t th+th{color:var(--shade)}
+.vs-t td{padding:clamp(14px,1.6vw,20px) 16px clamp(14px,1.6vw,20px) 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.9vw,28px);line-height:1.2;letter-spacing:-.02em;vertical-align:top;text-wrap:balance}
+.vs-t td:first-child{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(18,23,13,.28)}
+.vs-t td+td{font-weight:650;color:var(--ink)}
+.vs-t tr:last-child td+td{color:var(--shade)}
+/* how we do it: message + design */
+.craft{margin-top:clamp(48px,6vw,88px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,4.6vw,80px)}
+.cgrp h3{font-size:clamp(24px,2.4vw,34px);font-weight:650;letter-spacing:-.03em;line-height:1.08;text-wrap:balance;padding-bottom:18px;border-bottom:1px solid var(--ink);margin:0}
+.cgrp h3 small{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:10px}
+.cgrp ol{list-style:none;margin:0;padding:0;counter-reset:c}
+.cgrp li{counter-increment:c;position:relative;padding:16px 0 16px 2.4em;border-bottom:1px solid var(--line);font-size:16px;line-height:1.45;color:var(--ink2)}
+.cgrp li::before{content:counter(c,decimal-leading-zero);position:absolute;left:0;top:20px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mute)}
+.cgrp li b{color:var(--ink);font-weight:650}
+.cgrp .cstat{display:block;margin-top:10px;font-size:14px;color:var(--ink2)}
+.cgrp .cstat em{font-style:normal;font-weight:700;font-size:20px;letter-spacing:-.03em;color:var(--shade);margin-right:4px}
+.cgrp .cstat cite{display:block;margin-top:2px;font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.wyg details.srcs summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:2px}
+.wyg details.srcs summary::-webkit-details-marker{display:none}
+.wyg details.srcs summary::after{content:"+";font-size:15px;line-height:1;text-decoration:none}
+.wyg details.srcs[open] summary::after{content:"–"}
+.wyg details.srcs p{margin-top:10px}
+@media (max-width:820px){.craft{grid-template-columns:1fr;gap:40px}}
+@media (max-width:560px){.vs-t th{font-size:11px;padding-right:10px}.vs-t td{font-size:16px;padding-right:12px}}
+@media (max-width:560px){
+ .cgrp li{padding:13px 0 13px 2.2em;font-size:16px}
+ .cgrp li::before{top:16px}
+ .cgrp li .cx{display:none}
+ .cgrp .cstat{margin-top:6px;font-size:13px}
+ .cgrp .cstat em{font-size:17px}
+ .craft{margin-top:40px;gap:32px}
+}
+
+.sent.fail{background:#F6E1DA}
+.err{margin:0;font-size:14px;color:#A3341F}
+.f [aria-invalid="true"]{border-color:#A3341F}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+form{position:relative}
+.sent a{color:inherit}
 </style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZF4C6W9RK"></script>
@@ -627,7 +711,8 @@ html{overflow-x:clip}
 
     <div class="side" id="side">
       <div class="hsub">
-        <p>We build the website that <em>wins that moment.</em></p>
+        <p>We build the website that <em>gets you chosen.</em></p>
+        <p class="hwhat">Custom websites for businesses people already recommend.</p>
         <a class="btn" href="#request">Start with a free intro call <i aria-hidden="true">↗</i></a>
       </div>
     </div>
@@ -670,12 +755,12 @@ html{overflow-x:clip}
         </ul>
       </div>
     </div>
-    <p class="close rv">The good news: it's the easiest first impression to fix. Here's what that looks like.</p>
-    <p class="srcs rv">Sources: <a href="https://www.brightlocal.com/research/local-consumer-review-survey/" target="_blank" rel="noopener">BrightLocal Local Consumer Review Survey</a> (2026, 1,002 U.S. adults); <a href="https://www.hostingadvice.com/studies/business-websites-or-social-media/" target="_blank" rel="noopener">HostingAdvice consumer survey</a> (April 2026, 500 U.S. adults); <a href="https://clutch.co/resources/what-trustworthy-websites-look-like-2025" target="_blank" rel="noopener">Clutch website trust survey</a> (June 2025, 263 U.S. consumers); <a href="https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/" target="_blank" rel="noopener">DreamHost Local Business Trust Index</a> (Nov 2025, 1,200+ U.S. consumers).</p>
+<p class="close rv">The good news: it's the easiest first impression to fix.</p>
+    <details class="srcs rv"><summary>Sources: 4 U.S. consumer surveys, 2025–2026</summary><p><a href="https://www.brightlocal.com/research/local-consumer-review-survey/" target="_blank" rel="noopener">BrightLocal Local Consumer Review Survey</a> (2026, 1,002 U.S. adults); <a href="https://www.hostingadvice.com/studies/business-websites-or-social-media/" target="_blank" rel="noopener">HostingAdvice consumer survey</a> (April 2026, 500 U.S. adults); <a href="https://clutch.co/resources/what-trustworthy-websites-look-like-2025" target="_blank" rel="noopener">Clutch website trust survey</a> (June 2025, 263 U.S. consumers); <a href="https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/" target="_blank" rel="noopener">DreamHost Local Business Trust Index</a> (Nov 2025, 1,200+ U.S. consumers).</p></details>
   </div>
 </section>
 
-<!-- 3 · WORK -->
+<!-- 2 · WORK -->
 <section class="s work" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <div class="head rv">
@@ -715,51 +800,32 @@ html{overflow-x:clip}
   </div>
 </section>
 
-<!-- 3b · WHAT PREMIUM MEANS: what most agencies skip, plays by itself -->
-<section class="s hasT hasB pm" id="premium" aria-labelledby="pm-h">
-<div class="edge t" aria-hidden="true"><svg class="l2" data-px="-.05" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,120 C220,80 520,170 760,128 S1240,70 1440,132 V-2 H0Z"/></svg><svg class="l1" data-px=".04" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,96 C300,150 520,60 800,84 S1220,160 1440,84 V-2 H0Z"/></svg><svg class="l0" data-px="-.02" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,60 C260,10 430,20 700,70 S1190,120 1440,50 V-2 H0Z"/></svg></div>
-<div class="edge b flip" aria-hidden="true"><svg class="l2" data-px="-.05" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,40 C220,80 520,-10 760,32 S1240,90 1440,28 V162 H0Z"/></svg><svg class="l1" data-px=".04" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,64 C300,10 520,100 800,76 S1220,0 1440,76 V162 H0Z"/></svg><svg class="l0" data-px="-.02" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,100 C260,150 430,140 700,90 S1190,40 1440,110 V162 H0Z"/></svg></div>
-<div class="wrap">
- <div class="pm-phead"><h2 id="pm-h">Anyone can get you online. <em>We build for the moment someone decides.</em></h2><p>Your customers already did the hard part. They told someone about you. What happens next takes about five seconds: a stranger looks you up and decides whether you're worth it. Here's how we build for those five seconds.</p></div>
- <div class="pm-row">
-  <div><div class="pm-list pm-lg" data-list></div><div class="pm-lg" data-ctrl></div></div>
-  <figure class="pm-screen"><div class="pm-bar"><span class="pm-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="pm-names" data-names></span><span>Demo site</span></div><div class="pm-view" data-view></div></figure>
-  <div class="pm-sm"><div class="pm-one pm-sm pm-cap" data-one aria-live="polite"></div><div data-ctrl></div></div>
- </div>
- <p class="pm-close">Functional websites are cheap. <em>Being chosen isn't.</em></p>
- <div class="cta-row"><a class="btn" href="#request">See what yours could say <i aria-hidden="true">↗</i></a></div>
-</div>
-</section>
-
-<!-- 4 · WHAT YOU GET -->
-<section class="s wyg" aria-labelledby="say-h">
+<!-- 4 · MOST WEBSITES VS OURS -->
+<section class="s versus" id="different" aria-labelledby="vs-h">
   <div class="wrap">
-    <h2 class="say" id="say-h"><span class="mk">Everything<svg class="oval" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M150 10 C 100 2, 20 6, 10 40 C 2 72, 120 80, 180 62 C 206 52, 198 14, 120 8"/></svg></span> your customers want to know, <span class="mk">in one place.<svg class="uline" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 60 4, 120 16, 180 9 S 270 6, 296 11"/></svg></span></h2>
-    <p class="lede rv">Nobody likes hunting across Google, Yelp and Instagram for your hours, prices, photos and reviews. We put it all on one site that's as good as your reputation.</p>
-    <div class="rows">
-      <div class="prow rv">
-        <h3><small>01</small>Design</h3>
-        <div><p>Your photos, your story, your voice. Nothing off a template, and no two of our sites look alike.</p>
-        <div class="chips"><span>Your story first</span><span>Your customers' questions</span><span>One of a kind</span></div></div>
-      </div>
-      <div class="prow rv">
-        <h3><small>02</small>Development</h3>
-        <div><p>Fast on every phone, tablet and desktop, and connected to the tools you already use, from forms and booking to ordering and payments.</p>
-        <div class="chips"><span>Every screen</span><span>Works with your tools</span><span>Yours to keep</span></div></div>
-      </div>
-      <div class="prow rv">
-        <h3><small>03</small>Search</h3>
-        <div><p>Every site launches ready for Google and AI tools like ChatGPT, written so they can understand your business and recommend it. On the Growth plan, we keep improving it every month.</p>
-        <div class="chips"><span>SEO + AEO at launch</span><span>Google and ChatGPT</span><span class="hl">Monthly on Growth</span></div></div>
-      </div>
-    </div>
-    <p class="close rv">A website you're proud to send every customer to.</p>
-    <div class="cta-row rv"><a class="btn" href="#request">Start with a free intro call <i aria-hidden="true">↗</i></a></div>
+    <h2 id="vs-h" class="wh">Most websites talk about themselves. <em>Ours are built around what customers need to hear.</em></h2>
+    <p class="lede rv">Your customers arrive with questions like these:</p>
+    <ul class="vs-q rv" role="list">
+      <li>Can I trust you?</li><li>What will it cost?</li><li>Is it worth it?</li><li>What happens next?</li>
+    </ul>
+    <p class="vs-leave rv">If your website doesn&rsquo;t answer them, they don&rsquo;t ask. <b>They leave.</b></p>
+    <p class="vs-stat rv"><em>52%</em> of people have looked at a business and decided not to contact it. <cite>BrightLocal, 2026</cite></p>
+    <table class="vs-t rv">
+      <caption class="vh">What most websites say, and what customers need to hear</caption>
+      <thead><tr><th scope="col">What most websites say</th><th scope="col">What customers need to hear</th></tr></thead>
+      <tbody>
+        <tr><td>&ldquo;Family owned since 1998.&rdquo;</td><td>&ldquo;Here&rsquo;s who you&rsquo;ll be working with.&rdquo;</td></tr>
+        <tr><td>&ldquo;Quality service you can trust.&rdquo;</td><td>&ldquo;Here&rsquo;s what people like you said afterward.&rdquo;</td></tr>
+        <tr><td>&ldquo;We offer a wide range of services.&rdquo;</td><td>&ldquo;Here&rsquo;s exactly what we&rsquo;d do for you.&rdquo;</td></tr>
+        <tr><td>&ldquo;Call for a free quote.&rdquo;</td><td>&ldquo;Here&rsquo;s what a job like yours usually costs.&rdquo;</td></tr>
+        <tr><td>&ldquo;Contact us today!&rdquo;</td><td>&ldquo;Here&rsquo;s what happens after you reach out.&rdquo;</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
 <!-- 5 · TEAM -->
-<section class="s hasB" id="team" aria-labelledby="team-h" style="padding-top:0">
+<section class="s hasB" id="team" aria-labelledby="team-h">
 <div class="edge b flip" aria-hidden="true"><svg class="l2" data-px="-.05" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,40 C220,80 520,-10 760,32 S1240,90 1440,28 V162 H0Z"/></svg><svg class="l1" data-px=".04" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,64 C300,10 520,100 800,76 S1220,0 1440,76 V162 H0Z"/></svg><svg class="l0" data-px="-.02" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,100 C260,150 430,140 700,90 S1190,40 1440,110 V162 H0Z"/></svg></div>
   <div class="wrap">
     <div class="head rv"><h2 id="team-h">The people you meet are <em>the people who build it.</em></h2><p>No handoffs. The people on your first call are the ones who design and build your site.</p></div>
@@ -812,6 +878,7 @@ html{overflow-x:clip}
         </ul>
         <div class="total"><span class="amt">$<span id="amt">1,500</span></span><p>Strategy, design and build. Paid in full.</p></div>
         <p class="split">Pay $1,500 up front, or $500 a month for 5 months ($2,500 total).</p>
+        <p class="vs">For most businesses, that’s about what one or two customers are worth. The website keeps working every day after.</p>
       </div>
       <div class="care">
         <div class="plan-card rv">
@@ -839,29 +906,7 @@ html{overflow-x:clip}
   </div>
 </section>
 
-<!-- 7b · BEYOND THE WEBSITE -->
-<section class="s hasT hasB dark why beyond" id="beyond" aria-labelledby="beyond-h">
-<div class="edge t flip" aria-hidden="true"><svg class="l2" data-px="-.05" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,120 C220,80 520,170 760,128 S1240,70 1440,132 V-2 H0Z"/></svg><svg class="l1" data-px=".04" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,96 C300,150 520,60 800,84 S1220,160 1440,84 V-2 H0Z"/></svg><svg class="l0" data-px="-.02" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,60 C260,10 430,20 700,70 S1190,120 1440,50 V-2 H0Z"/></svg></div>
-<div class="edge b" aria-hidden="true"><svg class="l2" data-px="-.05" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,40 C220,80 520,-10 760,32 S1240,90 1440,28 V162 H0Z"/></svg><svg class="l1" data-px=".04" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,64 C300,10 520,100 800,76 S1220,0 1440,76 V162 H0Z"/></svg><svg class="l0" data-px="-.02" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,100 C260,150 430,140 700,90 S1190,40 1440,110 V162 H0Z"/></svg></div>
-  <div class="wrap">
-    <h2 id="beyond-h" class="wh">Beyond the <em>website.</em></h2>
-    <div class="grid">
-      <div class="rv">
-        <p class="sub">Your website helps people choose you. What happens next matters too: how fast they get an answer, and whether anything slips through the cracks. We can set up the tools behind it.</p>
-        <p class="quote"><b>Custom quote.</b> We price it after the intro call, once we know how you work. Your website price stays the same either way.</p>
-      </div>
-      <ol class="reasons">
-        <li class="rv"><span>01</span><div><b>CRM.</b> Keep every inquiry, booking and customer in one place, so nobody slips through the cracks.</div></li>
-        <li class="rv"><span>02</span><div><b>AI receptionist.</b> Answers your calls, books appointments and handles common questions, day or night.</div></li>
-        <li class="rv"><span>03</span><div><b>Website chat.</b> Answers visitors' questions on your site using your own info, and passes anything else to you.</div></li>
-        <li class="rv"><span>04</span><div><b>Behind-the-scenes automations.</b> Confirmations, reminders and forms that land with the right person on their own.</div></li>
-      </ol>
-    </div>
-    <p class="also rv">Everything connects to your website and the tools you already use.</p>
-    <div class="tools rv"><b>Fluent in</b><div class="tl"><ul><li>WordPress</li><li>Shopify</li><li>Google Tag Manager</li><li>Google Analytics 4</li><li>Google Search Console</li></ul></div></div>
-    <div class="cta-row rv"><a class="btn" href="#request">Tell us what you need <i aria-hidden="true">↗</i></a><span class="note">Quoted after a free intro call.</span></div>
-  </div>
-</section>
+
 
 <!-- 8 · FAQ -->
 <section class="s" id="faq" aria-labelledby="faq-h">
@@ -890,6 +935,30 @@ html{overflow-x:clip}
   </div>
 </section>
 
+<!-- 7b · BEYOND THE WEBSITE -->
+<section class="s hasT hasB dark why beyond" id="beyond" aria-labelledby="beyond-h">
+<div class="edge t flip" aria-hidden="true"><svg class="l2" data-px="-.05" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,120 C220,80 520,170 760,128 S1240,70 1440,132 V-2 H0Z"/></svg><svg class="l1" data-px=".04" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,96 C300,150 520,60 800,84 S1220,160 1440,84 V-2 H0Z"/></svg><svg class="l0" data-px="-.02" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,60 C260,10 430,20 700,70 S1190,120 1440,50 V-2 H0Z"/></svg></div>
+<div class="edge b" aria-hidden="true"><svg class="l2" data-px="-.05" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,40 C220,80 520,-10 760,32 S1240,90 1440,28 V162 H0Z"/></svg><svg class="l1" data-px=".04" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,64 C300,10 520,100 800,76 S1220,0 1440,76 V162 H0Z"/></svg><svg class="l0" data-px="-.02" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,100 C260,150 430,140 700,90 S1190,40 1440,110 V162 H0Z"/></svg></div>
+  <div class="wrap">
+    <h2 id="beyond-h" class="wh">Beyond the <em>website.</em></h2>
+    <div class="grid">
+      <div class="rv">
+        <p class="sub">Your website helps people choose you. What happens next matters too: how fast they get an answer, and whether anything slips through the cracks. We can set up the tools behind it.</p>
+        <p class="quote"><b>Custom quote.</b> We price it after the intro call, once we know how you work. Your website price stays the same either way.</p>
+      </div>
+      <ol class="reasons">
+        <li class="rv"><span>01</span><div><b>CRM.</b> Keep every inquiry, booking and customer in one place, so nobody slips through the cracks.</div></li>
+        <li class="rv"><span>02</span><div><b>AI receptionist.</b> Answers your calls, books appointments and handles common questions, day or night.</div></li>
+        <li class="rv"><span>03</span><div><b>Website chat.</b> Answers visitors' questions on your site using your own info, and passes anything else to you.</div></li>
+        <li class="rv"><span>04</span><div><b>Behind-the-scenes automations.</b> Confirmations, reminders and forms that land with the right person on their own.</div></li>
+      </ol>
+    </div>
+    <p class="also rv">Everything connects to your website and the tools you already use.</p>
+    <div class="tools rv"><b>Fluent in</b><div class="tl"><ul><li>WordPress</li><li>Shopify</li><li>Google Tag Manager</li><li>Google Analytics 4</li><li>Google Search Console</li></ul></div></div>
+    <div class="cta-row rv"><a class="btn" href="#request">Tell us what you need <i aria-hidden="true">↗</i></a><span class="note">Quoted after a free intro call.</span></div>
+  </div>
+</section>
+
 <!-- 9 · REQUEST -->
 <section class="s hasT req" id="request" aria-labelledby="req-h">
 <div class="edge t" aria-hidden="true"><svg class="l2" data-px="-.05" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,120 C220,80 520,170 760,128 S1240,70 1440,132 V-2 H0Z"/></svg><svg class="l1" data-px=".04" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,96 C300,150 520,60 800,84 S1220,160 1440,84 V-2 H0Z"/></svg><svg class="l0" data-px="-.02" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0,60 C260,10 430,20 700,70 S1190,120 1440,50 V-2 H0Z"/></svg></div>
@@ -898,6 +967,7 @@ html{overflow-x:clip}
   <div class="grid">
     <div class="rv">
       <p class="sub">Tell us about your business. We'll reply within 24 hours, usually much sooner, to set up your free intro call.</p>
+      <figure class="rq"><blockquote>“Not being tied to a retainer told me they care about quality, not keeping people locked in.”</blockquote><figcaption>Ashley, Ashley’s Spraying</figcaption></figure>
       <div class="contact"><span>Rather email or call?</span><b>hello@cavilmediapro.com</b><b>919.338.4412</b></div>
     </div>
     <form id="form" class="rv" action="https://formspree.io/f/mgayevoo" method="POST" novalidate>
@@ -1022,16 +1092,16 @@ html{overflow-x:clip}
   if(reduce)return;
 
   /* scroll-linked: statement gets marked up (circle, underline, comment bubbles), monitor grows, demo screens settle flat */
-  var say=d.querySelector('.say'),marks=[].slice.call(say.querySelectorAll('.mk>svg')),chips=[].slice.call(say.querySelectorAll('.chip'));
+  var say=d.querySelector('.say'),marks=say?[].slice.call(say.querySelectorAll('.mk>svg')):[],chips=say?[].slice.call(say.querySelectorAll('.chip')):[];
   function ease(t){return 1-Math.pow(1-t,3)}
   var shots=[].slice.call(d.querySelectorAll('.shot,.person .ph')),ticking=false;
   function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
   function frame(){
     ticking=false;var vh=innerHeight;
     /* statement */
-    var sr=say.getBoundingClientRect(),sp=clamp((vh*.9-sr.top)/(sr.height+vh*.3),0,1);
+    if(say){var sr=say.getBoundingClientRect(),sp=clamp((vh*.9-sr.top)/(sr.height+vh*.3),0,1);
     marks.forEach(function(m,i){var u=clamp((sp-.12-i*.36)/.26,0,1);m.style.clipPath='inset(-20% '+(100*(1-u)).toFixed(1)+'% -20% -20%)'});
-    chips.forEach(function(c,i){var u=ease(clamp((sp-.34-i*.36)/.14,0,1));c.style.opacity=u.toFixed(3);c.style.transform='translate3d(0,'+((1-u)*8).toFixed(1)+'px,0) scale('+(.9+.1*u).toFixed(3)+')'});
+    chips.forEach(function(c,i){var u=ease(clamp((sp-.34-i*.36)/.14,0,1));c.style.opacity=u.toFixed(3);c.style.transform='translate3d(0,'+((1-u)*8).toFixed(1)+'px,0) scale('+(.9+.1*u).toFixed(3)+')'});}
     /* floating demo screens */
     shots.forEach(function(s){
       var b=s.getBoundingClientRect(),c=(b.top+b.height/2-vh/2)/vh,k=clamp(c,-1.2,1.2),side=+s.dataset.tilt||1;
@@ -1040,66 +1110,6 @@ html{overflow-x:clip}
   }
   function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);frame();
-})();
-</script>
-<script>
-/* premium section */
-(function(){
-var d=document;
-/* [no., headline, the usual way, what we do, example, what you get, window name, media] */
-var CAP=[
- ["01","We start where you're best.","The usual way: a welcome message and a stock photo.","Your site opens on the moment people fall for you, with one line right under it, so visitors lean in before they scroll.","The Porch opens on a night out, not a list of hours.","People want in within the first five seconds.","The Porch","f:porch-v2:por-1-v2"],
- ["02","We prove it. We don't say it.","The usual way: words like \u201cquality\u201d and \u201cprofessional\u201d that nobody believes.","We read at least 30 of your reviews, then put your customers' own words next to the promises they back up.","Daniel's introduces its signature dishes in guests' words, straight from their reviews.","Visitors believe what they heard about you.","Daniel's","v:reviews"],
- ["03","We make them feel it before they arrive.","The usual way: a list of services.","We write scenes, not features: what it's like to walk in, sit down and stay. When visitors can picture it, they want it.","","People choose how you'll make them feel, not your hours.","Casita Brewing Co.","f:casita:cas-1"],
- ["04","We make you the obvious choice.","The usual way: the same theme for every client, so everyone gets judged on price.","We find the one thing only you can claim and build the site around it. Every design is checked against every site we've built, so no two look alike.","Four of our demos. Nothing alike.","You stop being compared and start being chosen.","Four demos, four looks","g"],
- ["05","We build something you're proud to send.","The usual way: a site you introduce with \u201cit's a bit outdated.\u201d","We build one signature moment around what you're proudest of, so the link your customers pass on backs them up.","The Cavalier's signature burger comes apart layer by layer.","People remember you, talk about you, and send their friends.","The Cavalier","v:cavalier"]];
-var N=CAP.length;
-var DEMOS=[["daniels","Daniel's"],["casita","Casita Brewing Co."],["cavalier","The Cavalier"],["porch","The Porch"]];
-var MAP=[["/menu.html","/menu"],["/about-us.php","/our-story"],["/events-calendar","/whats-on"],["/contact-us","/visit"]];
-var sec=d.getElementById('premium'),view=sec.querySelector('[data-view]'),names=sec.querySelector('[data-names]'),list=sec.querySelector('[data-list]'),one=sec.querySelector('[data-one]');
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function vid(n){var v=d.createElement('video');v.muted=true;v.playsInline=true;v.preload='none';v.setAttribute('muted','');v.setAttribute('playsinline','');v.poster='img/pm-'+n+'.jpg';v.src='video/pm-'+n+'.mp4';v.setAttribute('aria-hidden','true');return v}
-function vPlayer(v){return {el:v,
- play:function(){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})},pause:function(){v.pause()},
- restart:function(){v.currentTime=0},frac:function(){return v.duration?Math.min(1,v.currentTime/v.duration):0},
- ended:function(){return v.ended},warm:function(){v.preload='auto'},bind:function(f){v.addEventListener('ended',f)}}}
-/* a built scene that plays like a clip: CSS animations, paused and resumed with the loop */
-function pPlayer(cls,html,DUR){var el=d.createElement('div');el.className='pm-pan '+cls;el.setAttribute('aria-hidden','true');el.innerHTML=html;
- var t0=0,acc=0,run=false,done=false,cb=null,tm=null;
- function fin(){run=false;done=true;acc=DUR;if(cb)cb()}
- return {el:el,
-  play:function(){if(run||done)return;run=true;t0=performance.now();el.classList.add('run');el.classList.remove('hold');tm=setTimeout(fin,DUR-acc)},
-  pause:function(){if(!run)return;run=false;acc+=performance.now()-t0;clearTimeout(tm);el.classList.add('hold')},
-  restart:function(){clearTimeout(tm);run=false;done=false;acc=0;el.classList.remove('run','hold');void el.offsetWidth;if(RM)el.classList.add('run')},
-  frac:function(){return Math.min(1,(acc+(run?performance.now()-t0:0))/DUR)},
-  ended:function(){return done},warm:function(){},bind:function(f){cb=f}}}
-function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-var P=CAP.map(function(c){var m=c[7],p;
- if(m.charAt(0)==='f'){var fp=m.split(':'),fv=vid('x');fv.src='video/'+fp[1]+'.mp4';fv.poster='img/'+fp[2]+'.jpg';view.appendChild(fv);p=vPlayer(fv)}
- else if(m.charAt(0)==='v'){var v=vid(m.slice(2));view.appendChild(v);p=vPlayer(v)}
- else if(m==='g'){p=pPlayer('pm-grid',DEMOS.map(function(x,i){return '<figure style="animation-delay:'+(.2+i*.45)+'s"><img src="img/pm-'+x[0]+'.jpg" alt="" loading="lazy"><figcaption>'+esc(x[1])+'</figcaption></figure>'}).join(''),5200);view.appendChild(p.el)}
- else{p=pPlayer('pm-map','<div class="pm-hd pm-a" style="animation-delay:.1s"><span>Old page</span><span></span><span>New page</span></div>'+MAP.map(function(r,i){return '<div class="pm-r pm-a" style="animation-delay:'+(.5+i*.55)+'s"><span>'+r[0]+'</span><em>&rarr;</em><span>'+r[1]+'</span></div>'}).join('')+'<div class="pm-d30 pm-a" style="animation-delay:3.1s"><b>Day 30</b><span>Results checked against the old site</span></div>',6200);view.appendChild(p.el)}
- return p});
-function txt(c){return '<p class="pm-old">'+c[2]+'</p><p>'+c[3]+(c[4]?' <span class="pm-ex">'+c[4]+'</span>':'')+'</p><p class="pm-why"><b>What you get:</b> '+c[5]+'</p>'}
-var nm=CAP.map(function(c){var b=d.createElement('b');b.textContent=c[6];names.appendChild(b);return b});
-var lst=CAP.map(function(c,i){var b=d.createElement('button');b.type='button';b.className='pm-lst pm-cap';b.innerHTML='<span class="pm-k">'+c[0]+'</span><h3>'+c[1]+'</h3><div class="pm-more">'+txt(c)+'</div>';b.onclick=function(){go(i)};list.appendChild(b);return b});
-var caps=CAP.map(function(c){var e=d.createElement('div');e.innerHTML='<span class="pm-k">'+c[0]+'</span><h3>'+c[1]+'</h3>'+txt(c);one.appendChild(e);return e});
-var segs=[],pps=[];
-[].forEach.call(sec.querySelectorAll('[data-ctrl]'),function(w){var c=d.createElement('div');c.className='pm-ctrl';
- CAP.forEach(function(x,i){var s=d.createElement('button');s.type='button';s.className='pm-seg';s.setAttribute('aria-label','Show '+(i+1)+' of '+N+': '+x[1]);s.innerHTML='<i></i>';s.onclick=function(){go(i)};c.appendChild(s);segs.push([i,s])});
- var p=d.createElement('button');p.type='button';p.className='pm-pp';p.innerHTML='<svg class="pm-pa" viewBox="0 0 16 16"><path d="M3 2h3.4v12H3zM9.6 2H13v12H9.6z"/></svg><svg class="pm-pl" viewBox="0 0 16 16"><path d="M4 1.8v12.4L14 8z"/></svg>';p.onclick=function(){paused?resume():pause()};c.appendChild(p);pps.push(p);w.appendChild(c)});
-var cur=-1,paused=RM,seen=false,hold=null;
-function setP(){pps.forEach(function(p){p.classList.toggle('off',paused);p.setAttribute('aria-label',paused?'Play':'Pause')})}
-function bars(){var f=cur>=0?P[cur].frac():0;segs.forEach(function(s){s[1].querySelector('i').style.setProperty('--p',s[0]<cur?1:s[0]===cur?f:0);s[1].setAttribute('aria-current',s[0]===cur?'true':'false')})}
-function tick(){bars();requestAnimationFrame(tick)}
-function go(i){clearTimeout(hold);if(cur>=0)P[cur].pause();cur=i;
- [P.map(function(p){return p.el}),nm,lst,caps].forEach(function(a){a.forEach(function(e,k){e.classList.toggle('on',k===i)})});
- P[i].restart();if(!paused&&seen)P[i].play();P[(i+1)%N].warm()}
-P.forEach(function(p,i){p.bind(function(){if(i!==cur||paused)return;clearTimeout(hold);hold=setTimeout(function(){if(!paused)go((cur+1)%N)},p.el.tagName==='VIDEO'?900:1600)})});
-function pause(){paused=true;clearTimeout(hold);if(cur>=0)P[cur].pause();setP()}
-function resume(){paused=false;if(P[cur].ended())go((cur+1)%N);else P[cur].play();setP()}
-go(0);setP();tick();
-new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;if(seen){if(!paused)P[cur].play()}else P[cur].pause()})},{threshold:.35}).observe(view);
 })();
 </script>
 
